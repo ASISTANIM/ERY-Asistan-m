@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sigorta Asistanım | Premium Panel</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Login Screen -->
+    <div id="login-container" class="login-container">
+        <div class="login-card">
+            <div class="login-header">
+                <i class="fa-solid fa-shield-halved logo-icon"></i>
+                <h2>Sigorta<span class="highlight">Asistanım</span></h2>
+                <p>Lütfen devam etmek için giriş yapınız.</p>
+            </div>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="username">Kullanıcı Adı</label>
+                    <div class="input-with-icon">
+                        <i class="fa-solid fa-user"></i>
+                        <input type="text" id="username" placeholder="admin" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="password">Şifre</label>
+                    <div class="input-with-icon">
+                        <i class="fa-solid fa-lock"></i>
+                        <input type="password" id="password" placeholder="••••••" required>
+                    </div>
+                </div>
+                <p id="login-error" class="error-text" style="display: none;">Hatalı kullanıcı adı veya şifre!</p>
+                <button type="submit" class="btn-primary full-width">Giriş Yap</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="app-container" id="app-container" style="display: none;">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo-area">
+                <i class="fa-solid fa-shield-halved logo-icon"></i>
+                <h2>Sigorta<span class="highlight">Asistanım</span></h2>
+            </div>
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active" data-target="dashboard">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    <span>Genel Bakış</span>
+                </a>
+                <a href="#" class="nav-item" data-target="policies">
+                    <i class="fa-solid fa-file-contract"></i>
+                    <span>Poliçeler</span>
+                </a>
+                <a href="#" class="nav-item" data-target="customers">
+                    <i class="fa-solid fa-users"></i>
+                    <span>Müşteriler</span>
+                </a>
+                <a href="#" class="nav-item" data-target="interactions">
+                    <i class="fa-solid fa-comments"></i>
+                    <span>Görüşme Geçmişi</span>
+                </a>
+                <a href="#" class="nav-item" data-target="claims">
+                    <i class="fa-solid fa-car-burst"></i>
+                    <span>Hasar Dosyaları</span>
+                </a>
+            </nav>
+            <div class="user-profile">
+                <div class="user-avatar">AD</div>
+                <div class="user-info">
+                    <span class="name">Admin</span>
+                    <span class="role">Sigorta Acentesi</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <header class="top-bar">
+                <h1 id="page-title">Genel Bakış</h1>
+                <div class="search-bar">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="global-search" placeholder="Müşteri, poliçe veya numara ara...">
+                </div>
+            </header>
+
+            <div id="content-area">
+                <!-- Dashboard Content (Default) -->
+                <section id="dashboard" class="content-section active">
+                    <div class="stats-grid">
+                        <div class="stat-card primary">
+                            <i class="fa-solid fa-file-shield icon"></i>
+                            <div class="stat-info">
+                                <h3>Toplam Poliçe</h3>
+                                <p class="number" id="total-policies-count">0</p>
+                                <span class="desc">Sistemdeki aktif/pasif tüm poliçeler</span>
+                            </div>
+                        </div>
+                        <div class="stat-card info">
+                            <i class="fa-solid fa-users icon"></i>
+                            <div class="stat-info">
+                                <h3>Toplam Müşteri</h3>
+                                <p class="number" id="total-customers-count">0</p>
+                                <span class="desc">Kayıtlı toplam müşteri sayısı</span>
+                            </div>
+                        </div>
+                        <div class="stat-card urgent">
+                            <i class="fa-solid fa-clock-rotate-left icon"></i>
+                            <div class="stat-info">
+                                <h3>Yaklaşan Poliçeler</h3>
+                                <p class="number" id="urgent-count">0</p>
+                                <span class="desc">Son 30 gün içinde bitiyor</span>
+                            </div>
+                        </div>
+                        <div class="stat-card info">
+                            <i class="fa-solid fa-users-viewfinder icon"></i>
+                            <div class="stat-info">
+                                <h3>Bugünkü Görüşmeler</h3>
+                                <p class="number" id="today-interactions">0</p>
+                                <span class="desc">Müşteri temas sayısı</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="section-header">
+                        <h2>Dikkat Gerektiren Poliçeler</h2>
+                    </div>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Müşteri Adı</th>
+                                    <th>Poliçe Türü</th>
+                                    <th>Bitiş Tarihi</th>
+                                    <th>Durum</th>
+                                    <th>Kalan Gün</th>
+                                    <th>İşlem</th>
+                                </tr>
+                            </thead>
+                            <tbody id="urgent-policies-table">
+                                <!-- JS will populate this -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Policies Content -->
+                <section id="policies" class="content-section">
+                    <div class="section-header">
+                        <h2>Tüm Poliçeler</h2>
+                        <button class="btn-primary"><i class="fa-solid fa-plus"></i> Yeni Poliçe</button>
+                    </div>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Poliçe No</th>
+                                    <th>Müşteri</th>
+                                    <th>Tür</th>
+                                    <th>Bitiş</th>
+                                    <th>Durum</th>
+                                    <th>İşlem</th>
+                                </tr>
+                            </thead>
+                            <tbody id="all-policies-table"></tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Customers Content -->
+                <section id="customers" class="content-section">
+                    <div class="section-header">
+                        <h2>Müşteri Listesi</h2>
+                        <button class="btn-primary"><i class="fa-solid fa-user-plus"></i> Yeni Müşteri</button>
+                    </div>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Ad Soyad</th>
+                                    <th>Doğum Tarihi</th>
+                                    <th>Telefon</th>
+                                    <th>Toplam Poliçe</th>
+                                    <th>Son Görüşme</th>
+                                    <th>İşlem</th>
+                                </tr>
+                            </thead>
+                            <tbody id="customers-table"></tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Interactions Content -->
+                <section id="interactions" class="content-section">
+                    <div class="section-header">
+                        <h2>Görüşme Geçmişi</h2>
+                        <button class="btn-primary"><i class="fa-solid fa-pen-to-square"></i> Yeni Not Ekle</button>
+                    </div>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Müşteri</th>
+                                    <th>Tarih</th>
+                                    <th>Saat</th> <!-- Added -->
+                                    <th>Tür</th>
+                                    <th>Notlar</th>
+                                    <th>Sembol</th>
+                                </tr>
+                            </thead>
+                            <tbody id="interactions-table"></tbody>
+                        </table>
+                    </div>
+                </section>
+                <!-- Claims Content -->
+                <section id="claims" class="content-section">
+                    <div class="section-header">
+                        <h2>Hasar Dosyaları</h2>
+                        <button class="btn-primary" style="background-color:#c0392b"><i
+                                class="fa-solid fa-triangle-exclamation"></i> Yeni Dosya Aç</button>
+                    </div>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Dosya No</th>
+                                    <th>Müşteri</th>
+                                    <th>Hasarlı Varlık (Plaka/Adres)</th>
+                                    <th>Olay Tarihi</th>
+                                    <th>Durum</th>
+                                    <th>İşlem</th>
+                                </tr>
+                            </thead>
+                            <tbody id="claims-table"></tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <div id="modal-overlay" class="modal-overlay"></div>
+
+    <!-- New Policy Modal -->
+    <div id="new-policy-modal" class="modal">
+        <div class="modal-header">
+            <h3>Yeni Poliçe Ekle</h3>
+            <button class="close-modal"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="modal-body">
+            <form id="policy-form">
+                <div class="form-group">
+                    <label>Poliçe Numarası</label>
+                    <input type="text" id="policy-number" placeholder="Örn: POL-2024-001" required>
+                </div>
+                <div class="form-group">
+                    <label>Müşteri</label>
+                    <select id="policy-customer" required>
+                        <!-- Populated by JS -->
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Poliçe Türü</label>
+                    <select id="policy-type" required>
+                        <option value="">Seçiniz</option>
+                        <optgroup label="Araç Sigortaları">
+                            <option value="Trafik Sigortası">Trafik Sigortası</option>
+                            <option value="Kasko Sigortası">Kasko Sigortası</option>
+                            <option value="İhtiyari Mali Mesuliyet (İMM)">İhtiyari Mali Mesuliyet (İMM)</option>
+                            <option value="Yeşil Kart Sigortası">Yeşil Kart Sigortası</option>
+                        </optgroup>
+                        <optgroup label="Konut ve İşyeri">
+                            <option value="DASK (Zorunlu Deprem)">DASK (Zorunlu Deprem)</option>
+                            <option value="Konut Sigortası">Konut Sigortası</option>
+                            <option value="Eşya Sigortası">Eşya Sigortası</option>
+                            <option value="İşyeri Paket Sigortası">İşyeri Paket Sigortası</option>
+                            <option value="Ortak Alan Sigortası">Ortak Alan Sigortası</option>
+                        </optgroup>
+                        <optgroup label="Sağlık Sigortaları">
+                            <option value="Özel Sağlık Sigortası (ÖSS)">Özel Sağlık Sigortası (ÖSS)</option>
+                            <option value="Tamamlayıcı Sağlık Sigortası (TSS)">Tamamlayıcı Sağlık Sigortası (TSS)
+                            </option>
+                            <option value="Seyahat Sağlık Sigortası">Seyahat Sağlık Sigortası</option>
+                            <option value="Yabancı Sağlık Sigortası">Yabancı Sağlık Sigortası</option>
+                        </optgroup>
+                        <optgroup label="Hayat ve Emeklilik">
+                            <option value="Bireysel Emeklilik (BES)">Bireysel Emeklilik (BES)</option>
+                            <option value="Hayat Sigortası">Hayat Sigortası</option>
+                            <option value="Ferdi Kaza Sigortası">Ferdi Kaza Sigortası</option>
+                            <option value="Eğitim Sigortası">Eğitim Sigortası</option>
+                        </optgroup>
+                        <optgroup label="Sorumluluk ve Diğer">
+                            <option value="Mesleki Sorumluluk">Mesleki Sorumluluk</option>
+                            <option value="İşveren Sorumluluk">İşveren Sorumluluk</option>
+                            <option value="Nakliyat Sigortası">Nakliyat Sigortası</option>
+                            <option value="Tarım Sigortası (TARSİM)">Tarım Sigortası (TARSİM)</option>
+                            <option value="Mühendislik Sigortası">Mühendislik Sigortası</option>
+                            <option value="Siber Güvenlik Sigortası">Siber Güvenlik Sigortası</option>
+                        </optgroup>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Başlangıç Tarihi</label>
+                    <input type="date" id="policy-start" required>
+                </div>
+                <div class="form-group">
+                    <label>Bitiş Tarihi</label>
+                    <input type="date" id="policy-end" required>
+                </div>
+                <div class="form-group">
+                    <label>Prim Tutarı</label>
+                    <input type="text" id="policy-premium" placeholder="Örn: 5.000 TL" required>
+                </div>
+                <button type="submit" class="btn-primary full-width">Kaydet</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- New Interaction Modal -->
+    <div id="new-interaction-modal" class="modal">
+        <div class="modal-header">
+            <h3>Yeni Not / Görüşme Ekle</h3>
+            <button class="close-modal"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="modal-body">
+            <form id="interaction-form">
+                <div class="form-group">
+                    <label>Müşteri</label>
+                    <select id="interaction-customer" required>
+                        <!-- Populated by JS -->
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Görüşme Türü</label>
+                    <select id="interaction-type" required>
+                        <option value="Telefon">Telefon Görüşmesi</option>
+                        <option value="WhatsApp">WhatsApp / Mesaj</option>
+                        <option value="Yüzyüze">Ofis Ziyareti</option>
+                        <option value="Mail">E-Posta</option>
+                        <option value="Diğer">Diğer İşlem</option>
+                    </select>
+                </div>
+                <div class="form-group"> <!-- Added Time Input -->
+                    <label>Saat</label>
+                    <input type="time" id="interaction-time" required>
+                </div>
+                <div class="form-group">
+                    <label>Notlar</label>
+                    <textarea id="interaction-note" rows="4" placeholder="Görüşme detaylarını buraya yazın..." required
+                        style="width:100%; border:1px solid #ddd; padding:10px; border-radius:8px;"></textarea>
+                </div>
+                <button type="submit" class="btn-primary full-width">Kaydet</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- New Customer Modal -->
+    <div id="new-customer-modal" class="modal">
+        <div class="modal-header">
+            <h3>Yeni Müşteri Ekle</h3>
+            <button class="close-modal"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="modal-body">
+            <form id="customer-form">
+                <div class="form-group">
+                    <label>Müşteri Adı Soyadı</label>
+                    <input type="text" id="customer-name" placeholder="Örn: Ahmet Yılmaz" required>
+                </div>
+                <div class="form-group">
+                    <label>Doğum Tarihi</label>
+                    <input type="date" id="customer-birthdate" required>
+                </div>
+                <div class="form-group">
+                    <label>Telefon Numarası</label>
+                    <input type="tel" id="customer-phone" placeholder="05XX XXX XX XX" required>
+                </div>
+                <button type="submit" class="btn-primary full-width">Müşteriyi Kaydet</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- New Claim Modal -->
+    <div id="new-claim-modal" class="modal">
+        <div class="modal-header">
+            <h3>Yeni Hasar Dosyası Aç</h3>
+            <button class="close-modal"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="modal-body">
+            <form id="claim-form">
+                <div class="form-group">
+                    <label>Müşteri Seçin</label>
+                    <select id="claim-customer" required>
+                        <!-- Populated by JS -->
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Hasarlı Varlık Bilgisi</label>
+                    <input type="text" id="claim-asset" placeholder="Plaka, Adres veya Ruhsat Seri No..." required
+                        style="width:100%; padding:10px; border:1px solid #ddd; border-radius:6px;">
+                </div>
+                <div class="form-group">
+                    <label>Olay Tarihi</label>
+                    <input type="date" id="claim-date" required>
+                </div>
+                <div class="form-group">
+                    <label>Açıklama / Not</label>
+                    <textarea id="claim-desc" rows="3" placeholder="Kaza veya hasar detayı..." required
+                        style="width:100%; border:1px solid #ddd; padding:10px; border-radius:8px;"></textarea>
+                </div>
+                <button type="submit" class="btn-primary full-width" style="background-color:#c0392b">Dosyayı
+                    Oluştur</button>
+            </form>
+            </form>
+        </div>
+    </div>
+
+    <!-- Customer Policies Modal -->
+    <div id="customer-policies-modal" class="modal">
+        <div class="modal-header">
+            <h3>Müşteri Poliçeleri</h3>
+            <button class="close-modal"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="modal-body">
+            <div class="table-container" style="max-height: 400px; overflow-y: auto;">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Poliçe Türü</th>
+                            <th>Bitiş Tarihi</th>
+                            <th>Prim</th>
+                            <th>Durum</th>
+                        </tr>
+                    </thead>
+                    <tbody id="customer-policies-list">
+                        <!-- Populated by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast-container"
+        style="position: fixed; top: 20px; right: 20px; z-index: 9999; display: flex; flex-direction: column; gap: 10px;">
+    </div>
+    <script src="app.js"></script>
+</body>
+
+</html>
